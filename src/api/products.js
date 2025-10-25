@@ -37,12 +37,30 @@ export async function fetchProductById(id) {
 }
 
 // Fetch product images for a given product id
-export async function fetchProductImages(productId) {
+// In-memory cache for product images: { [productId]: imagesArray }
+const _cachedProductImages = {}
+
+export async function fetchProductImages(productId, force = false) {
     if (!productId) return []
+    if (!force && _cachedProductImages[productId]) return _cachedProductImages[productId]
     const path = `/producto-imagen/search/${productId}`
     const resp = await client.get(path)
     // Expect an array of image objects or urls
-    return resp?.data || []
+    const imgs = resp?.data || []
+    _cachedProductImages[productId] = Array.isArray(imgs) ? imgs : []
+    return _cachedProductImages[productId]
+}
+
+/**
+ * Clear images cache. If `productId` is provided, clears only that entry,
+ * otherwise clears all cached images.
+ */
+export function clearProductImagesCache(productId) {
+    if (productId) {
+        delete _cachedProductImages[productId]
+    } else {
+        Object.keys(_cachedProductImages).forEach((k) => delete _cachedProductImages[k])
+    }
 }
 
 export default { fetchProductsByCategory, fetchAllProducts, clearProductsCache, fetchProductById, fetchProductImages }
