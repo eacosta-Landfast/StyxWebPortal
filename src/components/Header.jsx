@@ -39,6 +39,7 @@ export default function Header() {
                     <Nav className="me-auto">
                         <Nav.Link as={NavLink} to="/">Inicio</Nav.Link>
                         <Nav.Link as={NavLink} to="/productos">Productos</Nav.Link>
+                        <Nav.Link as={NavLink} to="/register">Registro</Nav.Link>
                         {/* Categorías dinámicas desde API */}
                         <NavDropdown title="Categorías" id="categoria-nav-dropdown">
                             {catLoading && <NavDropdown.Item>Cargando...</NavDropdown.Item>}

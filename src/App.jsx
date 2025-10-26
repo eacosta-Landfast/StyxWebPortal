@@ -8,6 +8,7 @@ import Products from './pages/Products'
 import Categories from './pages/Categories'
 import CategoryPage from './pages/Category'
 import ProductDetail from './pages/ProductDetail'
+import Register from './pages/Register'
 
 function LoadingOrError({ loading, error }) {
   return (
@@ -35,6 +36,7 @@ function AppContent() {
           <Route path="/categorias" element={<Categories />} />
           <Route path="/categoria/:id" element={<CategoryPage />} />
           <Route path="/producto/:id" element={<ProductDetail />} />
+          <Route path="/register" element={<Register />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       )}
